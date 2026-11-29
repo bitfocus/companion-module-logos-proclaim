@@ -1,49 +1,19 @@
 import { MediaState } from '@hussra/logos-proclaim'
-import { DEFAULT_PRESET_STYLE } from '../refdata.js'
+import { COLOURS, DEFAULT_PRESET_STYLE } from '../refdata.js'
 import type { PresetsBuilderContext } from './index.js'
+import type { CompanionSomePresetDefinition, SomePresetActionEntry } from '@companion-module/base'
+import type { ModuleSchema } from '../main.js'
 
 export function createMediaPresets(context: PresetsBuilderContext): void {
-	context.definitions['previous_audio_item'] = {
-		type: 'simple',
-		name: 'Previous Audio Item',
-		style: {
-			...DEFAULT_PRESET_STYLE,
-			text: 'Prev Audio',
-		},
-		steps: [
-			{
-				down: [
-					{
-						actionId: 'previous_audio_item',
-						options: {},
-					},
-				],
-				up: [],
-			},
-		],
-		feedbacks: [],
-	}
+	context.definitions['previous_audio_item'] = makeAudioPreset(context, 'Previous Audio Item', 'Prev Audio', {
+		actionId: 'previous_audio_item',
+		options: {},
+	})
 
-	context.definitions['next_audio_item'] = {
-		type: 'simple',
-		name: 'Next Audio Item',
-		style: {
-			...DEFAULT_PRESET_STYLE,
-			text: 'Next Audio',
-		},
-		steps: [
-			{
-				down: [
-					{
-						actionId: 'next_audio_item',
-						options: {},
-					},
-				],
-				up: [],
-			},
-		],
-		feedbacks: [],
-	}
+	context.definitions['next_audio_item'] = makeAudioPreset(context, 'Next Audio Item', 'Next Audio', {
+		actionId: 'next_audio_item',
+		options: {},
+	})
 
 	context.definitions['toggle_video_playback'] = {
 		type: 'simple',
@@ -208,4 +178,28 @@ export function createMediaPresets(context: PresetsBuilderContext): void {
 			},
 		],
 	})
+}
+
+function makeAudioPreset(
+	context: PresetsBuilderContext,
+	name: string,
+	text: string,
+	action: SomePresetActionEntry<ModuleSchema>,
+): CompanionSomePresetDefinition<ModuleSchema> {
+	return {
+		type: 'simple',
+		name: name,
+		style: {
+			...DEFAULT_PRESET_STYLE,
+			text: text,
+			bgcolor: context.self.config.basicPresets ? COLOURS.black : COLOURS.media.background,
+		},
+		steps: [
+			{
+				down: [action],
+				up: [],
+			},
+		],
+		feedbacks: [],
+	}
 }

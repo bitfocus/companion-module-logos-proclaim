@@ -195,6 +195,10 @@ export const COLOURS = {
 		fullScreen: 0x994c00,
 		floating: 0xcc6500,
 	},
+	media: {
+		background: 0x003300,
+		stopped: 0x990000,
+	},
 	active: 0xffff00,
 	inactive: 0x333333,
 	black: 0x000000,
