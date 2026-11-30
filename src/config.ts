@@ -3,6 +3,7 @@ import { Regex, type SomeCompanionConfigField } from '@companion-module/base'
 export type ModuleConfig = {
 	ip: string
 	password?: string // Only when upgrading from a version that had the key in config - will be moved to secrets
+	findByName: boolean
 	basicPresets: boolean
 }
 
