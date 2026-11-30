@@ -3,6 +3,7 @@ import type {
 	CompanionPresetDefinitions,
 	ButtonGraphicsBoxElement,
 	ButtonGraphicsTextElement,
+	ButtonGraphicsImageElement,
 } from '@companion-module/base'
 import type { ModuleSchema } from '../main.js'
 import type ModuleInstance from '../main.js'
@@ -79,5 +80,13 @@ export function makeActiveElement(): ButtonGraphicsBoxElement {
 		borderColor: COLOURS.active,
 		borderPosition: 'inside',
 		enabled: false,
+	}
+}
+
+export function makeImageElement(png64: string, id: string = 'image'): ButtonGraphicsImageElement {
+	return {
+		id: id,
+		type: 'image',
+		base64Image: png64,
 	}
 }
