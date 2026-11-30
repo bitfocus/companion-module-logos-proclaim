@@ -11,7 +11,7 @@ import type {
 import type { FeedbacksSchema } from '../feedbacks.js'
 
 export function createItemPresets(context: PresetsBuilderContext): void {
-	context.definitions['go_to_item'] = createItemPreset(context)
+	context.definitions['go_to_item_by_id'] = createItemPreset(context)
 
 	// Get all service items
 	const allItems = context.self.proclaimAPI.status.presentation?.serviceItems ?? []
@@ -110,7 +110,7 @@ function createItemPreset(context: PresetsBuilderContext): CompanionSomePresetDe
 			steps: steps,
 			feedbacks: [
 				{
-					feedbackId: 'item',
+					feedbackId: 'item_by_id',
 					style: {
 						color: COLOURS.black,
 						bgcolor: COLOURS.active,
@@ -132,7 +132,7 @@ function createItemPreset(context: PresetsBuilderContext): CompanionSomePresetDe
 			elements: [makeBackgroundElement(COLOURS.goTo.item), makeActiveElement(), makeTextElement('$(local:name)')],
 			feedbacks: [
 				{
-					feedbackId: 'item',
+					feedbackId: 'item_by_id',
 					styleOverrides: [
 						{
 							elementId: 'active',
@@ -166,7 +166,7 @@ function makePresetGroup(id: string, name: string, items: ServiceItem[]): Compan
 		id: id,
 		name: name,
 		type: 'template',
-		presetId: 'go_to_item',
+		presetId: 'go_to_item_by_id',
 
 		templateVariableName: 'id',
 		templateValues: items

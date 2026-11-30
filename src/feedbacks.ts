@@ -42,10 +42,16 @@ export type FeedbacksSchema = {
 		}
 	}
 
-	grouping: {
+	grouping_by_id: {
 		type: 'boolean'
 		options: {
 			id: string
+		}
+	}
+
+	grouping_by_title: {
+		type: 'boolean'
+		options: {
 			title: string
 			exact: boolean
 		}
@@ -58,10 +64,18 @@ export type FeedbacksSchema = {
 		}
 	}
 
-	item: {
+	item_by_id: {
 		type: 'boolean'
 		options: {
 			id: string
+		}
+	}
+
+	item_by_title: {
+		type: 'boolean'
+		options: {
+			title: string
+			exact: boolean
 		}
 	}
 
@@ -252,10 +266,10 @@ export function UpdateFeedbacks(self: ModuleInstance): void {
 			},
 		},
 
-		grouping: {
-			name: 'Group Active',
+		grouping_by_id: {
+			name: 'Group Active by ID',
 			type: 'boolean',
-			description: 'Change style when an item within a particular item group is active',
+			description: 'Change style when an item within a particular item group is active, searching by group ID',
 			defaultStyle: {
 				bgcolor: 0xff00ff,
 				color: 0xffffff,
@@ -280,6 +294,27 @@ export function UpdateFeedbacks(self: ModuleInstance): void {
 						}),
 					],
 				},
+			],
+			callback: (feedback) => {
+				return feedback.options.id === self.proclaimAPI.status.groupingId
+			},
+		},
+
+		grouping_by_title: {
+			name: 'Group Active by Title',
+			type: 'boolean',
+			description: 'Change style when an item within a particular item group is active, searching by group title',
+			defaultStyle: {
+				bgcolor: 0xff00ff,
+				color: 0xffffff,
+			},
+			options: [
+				{
+					id: 'lbl',
+					type: 'static-text',
+					label: 'Group to match',
+					value: 'Enter a title to match (either exactly or within the group title).',
+				},
 				{
 					id: 'title',
 					type: 'textinput',
@@ -294,17 +329,13 @@ export function UpdateFeedbacks(self: ModuleInstance): void {
 				},
 			],
 			callback: (feedback) => {
-				if (feedback.options.id !== '') {
-					return feedback.options.id === self.proclaimAPI.status.groupingId
+				if (feedback.options.exact) {
+					return feedback.options.title !== '' && feedback.options.title === self.proclaimAPI.status.groupingTitle
 				} else {
-					if (feedback.options.exact) {
-						return feedback.options.title !== '' && feedback.options.title === self.proclaimAPI.status.groupingTitle
-					} else {
-						return (
-							feedback.options.title !== '' &&
-							self.proclaimAPI.status.groupingTitle.indexOf(feedback.options.title) !== -1
-						)
-					}
+					return (
+						feedback.options.title !== '' &&
+						self.proclaimAPI.status.groupingTitle.indexOf(feedback.options.title) !== -1
+					)
 				}
 			},
 		},
@@ -334,10 +365,10 @@ export function UpdateFeedbacks(self: ModuleInstance): void {
 			},
 		},
 
-		item: {
+		item_by_id: {
 			type: 'boolean',
-			name: 'Item Active',
-			description: 'Change style when a specific service item is active',
+			name: 'Item Active by ID',
+			description: 'Change style when a specific service item is active, searching by item ID',
 			defaultStyle: {
 				bgcolor: 0x00ff00,
 				color: 0x000000,
@@ -364,6 +395,45 @@ export function UpdateFeedbacks(self: ModuleInstance): void {
 			],
 			callback: (feedback) => {
 				return feedback.options.id === self.proclaimAPI.status.itemId
+			},
+		},
+
+		item_by_title: {
+			type: 'boolean',
+			name: 'Item Active by Title',
+			description: 'Change style when a specific service item is active, searching by item title',
+			defaultStyle: {
+				bgcolor: 0x00ff00,
+				color: 0x000000,
+			},
+			options: [
+				{
+					id: 'lbl',
+					type: 'static-text',
+					label: 'Item to match',
+					value: 'Enter a title to match (either exactly or within the item title).',
+				},
+				{
+					id: 'title',
+					type: 'textinput',
+					label: 'Item Title',
+					default: '',
+				},
+				{
+					id: 'exact',
+					type: 'checkbox',
+					label: 'Exact title match?',
+					default: true,
+				},
+			],
+			callback: (feedback) => {
+				if (feedback.options.exact) {
+					return feedback.options.title !== '' && feedback.options.title === self.proclaimAPI.status.itemTitle
+				} else {
+					return (
+						feedback.options.title !== '' && self.proclaimAPI.status.itemTitle.indexOf(feedback.options.title) !== -1
+					)
+				}
 			},
 		},
 

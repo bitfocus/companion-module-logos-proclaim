@@ -27,6 +27,13 @@ type BaseActionsSchema = {
 			slide: number
 		}
 	}
+	go_to_service_item_by_title: {
+		options: {
+			title: string
+			exact: boolean
+			slide: number
+		}
+	}
 	go_to_slide: {
 		options: {
 			num: number
@@ -43,9 +50,13 @@ type BaseActionsSchema = {
 			item_index: number
 		}
 	}
-	go_to_grouping: {
+	go_to_grouping_by_id: {
 		options: {
 			id: string
+		}
+	}
+	go_to_grouping_by_title: {
+		options: {
 			title: string
 			exact: boolean
 		}
@@ -155,6 +166,49 @@ export const UpdateActions = function (self: ModuleInstance): void {
 			},
 		},
 
+		go_to_service_item_by_title: {
+			name: 'Go To Service Item by Title',
+			options: [
+				{
+					id: 'lbl',
+					type: 'static-text',
+					label: 'Item to match',
+					value: 'Enter a title to match (either exactly or within the item title).',
+				},
+				{
+					id: 'title',
+					type: 'textinput',
+					label: 'Item Title',
+					default: '',
+				},
+				{
+					id: 'exact',
+					type: 'checkbox',
+					label: 'Exact title match?',
+					default: true,
+				},
+				{
+					id: 'slide',
+					type: 'number',
+					label: 'Slide Number',
+					default: 1,
+					min: 1,
+					max: 254,
+				},
+			],
+			callback: async (event) => {
+				const item = self.proclaimAPI.status.presentation?.serviceItems.find((item) => {
+					return event.options.exact
+						? item.title === event.options.title
+						: item.title.indexOf(event.options.title) !== -1
+				})
+
+				if (!item) return
+
+				await self.proclaimAPI.goToServiceItemAndSlide(item.id, event.options.slide - 1)
+			},
+		},
+
 		go_to_slide: {
 			name: 'Go To Slide',
 			options: [
@@ -216,15 +270,15 @@ export const UpdateActions = function (self: ModuleInstance): void {
 			},
 		},
 
-		go_to_grouping: {
-			name: 'Go To Group',
+		go_to_grouping_by_id: {
+			name: 'Go To Group by ID',
 			options: [
 				{
 					id: 'lbl',
 					type: 'static-text',
 					label: 'Group to match',
 					value:
-						'Pick an exact section from the drop-down, or enter a title to match (either exactly or within the section title). You will only be able to pick from the drop-down when Proclaim is on air',
+						'Pick an exact section from the drop-down. You will only be able to pick from the drop-down when Proclaim is on air',
 				},
 				{
 					id: 'id',
@@ -237,6 +291,32 @@ export const UpdateActions = function (self: ModuleInstance): void {
 							return { id: grouping.id, label: grouping.title }
 						}),
 					],
+				},
+			],
+			callback: async (event) => {
+				const grouping = self.proclaimAPI.status.groupings?.find((grouping) => {
+					return grouping.id === event.options.id
+				})
+
+				if (!grouping) return
+
+				const items = self.proclaimAPI.status.presentation?.serviceItems
+					.slice(grouping.first + 1, grouping.last)
+					?.filter((item) => Object.keys(DisplayableServiceItemKind).includes(item.kind))
+				if (!items || items.length == 0) return
+
+				await self.proclaimAPI.goToServiceItemAndSlide(items[0].id)
+			},
+		},
+
+		go_to_grouping_by_title: {
+			name: 'Go To Group by Title',
+			options: [
+				{
+					id: 'lbl',
+					type: 'static-text',
+					label: 'Group to match',
+					value: 'Enter a title to match (either exactly or within the section title).',
 				},
 				{
 					id: 'title',
@@ -253,13 +333,9 @@ export const UpdateActions = function (self: ModuleInstance): void {
 			],
 			callback: async (event) => {
 				const grouping = self.proclaimAPI.status.groupings?.find((grouping) => {
-					if (event.options.id) {
-						return grouping.id === event.options.id
-					} else {
-						return event.options.exact
-							? grouping.title === event.options.title
-							: grouping.title.indexOf(event.options.title) !== -1
-					}
+					return event.options.exact
+						? grouping.title === event.options.title
+						: grouping.title.indexOf(event.options.title) !== -1
 				})
 
 				if (!grouping) return

@@ -10,7 +10,7 @@ import type { FeedbacksSchema } from '../feedbacks.js'
 
 export function createGroupPresets(context: PresetsBuilderContext): void {
 	// Create context definition
-	context.definitions['go_to_group'] = createGroupingPreset(context)
+	context.definitions['go_to_group_by_id'] = createGroupingPreset(context)
 
 	// Get all groupings
 	const allGroups = context.self.proclaimAPI.status.groupings
@@ -28,7 +28,7 @@ export function createGroupPresets(context: PresetsBuilderContext): void {
 							id: 'groupings',
 							name: 'Groupings',
 							type: 'template',
-							presetId: 'go_to_group',
+							presetId: 'go_to_group_by_id',
 
 							templateVariableName: 'id',
 							templateValues: allGroups.map((item) => {
@@ -46,14 +46,12 @@ function createGroupingPreset(context: PresetsBuilderContext): CompanionSomePres
 		{
 			down: [
 				{
-					actionId: 'go_to_grouping',
+					actionId: 'go_to_grouping_by_id',
 					options: {
 						id: {
 							isExpression: true,
 							value: '$(local:id)',
 						},
-						title: '',
-						exact: true,
 					},
 				},
 			],
@@ -92,7 +90,7 @@ function createGroupingPreset(context: PresetsBuilderContext): CompanionSomePres
 			steps: steps,
 			feedbacks: [
 				{
-					feedbackId: 'grouping',
+					feedbackId: 'grouping_by_id',
 					style: {
 						color: 0x000000,
 						bgcolor: 0x00ff00,
@@ -102,8 +100,6 @@ function createGroupingPreset(context: PresetsBuilderContext): CompanionSomePres
 							isExpression: true,
 							value: '$(local:id)',
 						},
-						title: '',
-						exact: true,
 					},
 				},
 			],
@@ -116,7 +112,7 @@ function createGroupingPreset(context: PresetsBuilderContext): CompanionSomePres
 			elements: [makeBackgroundElement(COLOURS.goTo.grouping), makeActiveElement(), makeTextElement('$(local:name)')],
 			feedbacks: [
 				{
-					feedbackId: 'grouping',
+					feedbackId: 'grouping_by_id',
 					styleOverrides: [
 						{
 							elementId: 'active',
@@ -129,8 +125,6 @@ function createGroupingPreset(context: PresetsBuilderContext): CompanionSomePres
 							isExpression: true,
 							value: '$(local:id)',
 						},
-						title: '',
-						exact: true,
 					},
 				},
 			],
