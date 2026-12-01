@@ -15,14 +15,14 @@ export type SongPart = {
 export const SONG_PARTS: SongPart[] = [
 	{ id: 0, label: 'Verse', appCommand: AppCommand.ShowSongLyricsVerseByIndex, colours: [0x660000, 0x880000, 0xaa0000] },
 	{
-		id: 3,
+		id: 1,
 		label: 'Prechorus',
 		appCommand: AppCommand.ShowSongLyricsPreChorusByIndex,
 		colours: [0x666600],
 		displayLabel: 'Pre-chorus',
 	},
-	{ id: 1, label: 'Chorus', appCommand: AppCommand.ShowSongLyricsChorusByIndex, colours: [0x888800] },
-	{ id: 2, label: 'Bridge', appCommand: AppCommand.ShowSongLyricsBridgeByIndex, colours: [0x440044] },
+	{ id: 2, label: 'Chorus', appCommand: AppCommand.ShowSongLyricsChorusByIndex, colours: [0x888800] },
+	{ id: 3, label: 'Bridge', appCommand: AppCommand.ShowSongLyricsBridgeByIndex, colours: [0x440044] },
 	{
 		id: 4,
 		label: 'Interlude',
