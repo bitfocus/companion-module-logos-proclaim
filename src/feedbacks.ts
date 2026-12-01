@@ -7,6 +7,7 @@ import {
 } from '@hussra/logos-proclaim'
 import type ModuleInstance from './main.js'
 import { truncate } from './util.js'
+import { COLOURS } from './refdata.js'
 
 export type FeedbacksSchema = {
 	on_air: {
@@ -135,8 +136,8 @@ export function UpdateFeedbacks(self: ModuleInstance): void {
 			type: 'boolean',
 			description: 'Change style when Proclaim is On Air',
 			defaultStyle: {
-				bgcolor: 0xff0000,
-				color: 0x000000,
+				bgcolor: COLOURS.onAir,
+				color: COLOURS.black,
 			},
 			options: [],
 			callback: () => {
@@ -149,8 +150,8 @@ export function UpdateFeedbacks(self: ModuleInstance): void {
 			type: 'boolean',
 			description: 'Change style when a particular Quick Screen is active',
 			defaultStyle: {
-				bgcolor: 0xffff00,
-				color: 0x000000,
+				bgcolor: COLOURS.active,
+				color: COLOURS.black,
 			},
 			options: [
 				{
@@ -175,8 +176,8 @@ export function UpdateFeedbacks(self: ModuleInstance): void {
 			description:
 				'Change style when an item within a particular service part (pre-service, warm-up, service, post-service) is active',
 			defaultStyle: {
-				bgcolor: 0x00ff00,
-				color: 0x000000,
+				bgcolor: COLOURS.active,
+				color: COLOURS.black,
 			},
 			options: [
 				{
@@ -203,8 +204,8 @@ export function UpdateFeedbacks(self: ModuleInstance): void {
 			description:
 				'Change style when the presentation contains a particular service part (pre-service, warm-up, service, post-service)',
 			defaultStyle: {
-				bgcolor: 0x000000,
-				color: 0x333333,
+				bgcolor: COLOURS.black,
+				color: COLOURS.inactive,
 			},
 			options: [
 				{
@@ -246,8 +247,8 @@ export function UpdateFeedbacks(self: ModuleInstance): void {
 			type: 'boolean',
 			description: 'Change style when a particular kind of service item is active',
 			defaultStyle: {
-				bgcolor: 0x00ff00,
-				color: 0x000000,
+				bgcolor: COLOURS.active,
+				color: COLOURS.black,
 			},
 			options: [
 				{
@@ -271,8 +272,8 @@ export function UpdateFeedbacks(self: ModuleInstance): void {
 			type: 'boolean',
 			description: 'Change style when an item within a particular item group is active, searching by group ID',
 			defaultStyle: {
-				bgcolor: 0xff00ff,
-				color: 0xffffff,
+				bgcolor: COLOURS.active,
+				color: COLOURS.black,
 			},
 			options: [
 				{
@@ -305,8 +306,8 @@ export function UpdateFeedbacks(self: ModuleInstance): void {
 			type: 'boolean',
 			description: 'Change style when an item within a particular item group is active, searching by group title',
 			defaultStyle: {
-				bgcolor: 0xff00ff,
-				color: 0xffffff,
+				bgcolor: COLOURS.active,
+				color: COLOURS.black,
 			},
 			options: [
 				{
@@ -345,8 +346,8 @@ export function UpdateFeedbacks(self: ModuleInstance): void {
 			name: 'Media State',
 			description: 'Change style based on the Proclaim media state (running, paused, stopped)',
 			defaultStyle: {
-				bgcolor: 0xffa500,
-				color: 0x000000,
+				bgcolor: COLOURS.media.stopped,
+				color: COLOURS.black,
 			},
 			options: [
 				{
@@ -370,8 +371,8 @@ export function UpdateFeedbacks(self: ModuleInstance): void {
 			name: 'Item Active by ID',
 			description: 'Change style when a specific service item is active, searching by item ID',
 			defaultStyle: {
-				bgcolor: 0x00ff00,
-				color: 0x000000,
+				bgcolor: COLOURS.active,
+				color: COLOURS.black,
 			},
 			options: [
 				{
@@ -403,8 +404,8 @@ export function UpdateFeedbacks(self: ModuleInstance): void {
 			name: 'Item Active by Title',
 			description: 'Change style when a specific service item is active, searching by item title',
 			defaultStyle: {
-				bgcolor: 0x00ff00,
-				color: 0x000000,
+				bgcolor: COLOURS.active,
+				color: COLOURS.black,
 			},
 			options: [
 				{
@@ -442,8 +443,8 @@ export function UpdateFeedbacks(self: ModuleInstance): void {
 			name: 'Song Active',
 			description: 'Change style when a specific song number is active',
 			defaultStyle: {
-				bgcolor: 0xffff00,
-				color: 0x000000,
+				bgcolor: COLOURS.active,
+				color: COLOURS.black,
 			},
 			options: [
 				{
@@ -465,8 +466,8 @@ export function UpdateFeedbacks(self: ModuleInstance): void {
 			name: 'Song Exists',
 			description: 'Change style when the presentation contains at least the specified number of songs',
 			defaultStyle: {
-				bgcolor: 0x000000,
-				color: 0x333333,
+				bgcolor: COLOURS.black,
+				color: COLOURS.inactive,
 			},
 			options: [
 				{
@@ -491,8 +492,8 @@ export function UpdateFeedbacks(self: ModuleInstance): void {
 			name: 'Stage Direction Active',
 			description: 'Change style when there is a current stage direction',
 			defaultStyle: {
-				color: 0xffffff,
-				bgcolor: 0x990000,
+				color: COLOURS.white,
+				bgcolor: COLOURS.stageDirection,
 			},
 			options: [],
 			callback: () => {

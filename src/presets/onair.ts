@@ -1,4 +1,4 @@
-import { DEFAULT_PRESET_STYLE } from '../refdata.js'
+import { COLOURS, DEFAULT_PRESET_STYLE } from '../refdata.js'
 import type { PresetsBuilderContext } from './index.js'
 
 export function createOnAirPresets(context: PresetsBuilderContext): void {
@@ -25,8 +25,8 @@ export function createOnAirPresets(context: PresetsBuilderContext): void {
 				feedbackId: 'on_air',
 				options: {},
 				style: {
-					bgcolor: 0xff0000,
-					color: 0x000000,
+					bgcolor: COLOURS.onAir,
+					color: COLOURS.black,
 				},
 			},
 		],

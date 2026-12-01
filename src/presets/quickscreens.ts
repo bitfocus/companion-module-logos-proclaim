@@ -283,8 +283,8 @@ function makeQuickScreenPreset(
 						quickScreen: feedback,
 					},
 					style: {
-						bgcolor: 0xffff00,
-						color: 0x000000,
+						bgcolor: COLOURS.active,
+						color: COLOURS.black,
 					},
 				},
 			],
