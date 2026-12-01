@@ -118,8 +118,8 @@ function createGroupingByIDPreset(context: PresetsBuilderContext): CompanionSome
 				{
 					feedbackId: 'grouping_by_id',
 					style: {
-						color: 0x000000,
-						bgcolor: 0x00ff00,
+						color: COLOURS.black,
+						bgcolor: COLOURS.active,
 					},
 					options: {
 						id: {
@@ -201,8 +201,8 @@ function createGroupingByTitlePreset(context: PresetsBuilderContext): CompanionS
 				{
 					feedbackId: 'grouping_by_title',
 					style: {
-						color: 0x000000,
-						bgcolor: 0x00ff00,
+						color: COLOURS.black,
+						bgcolor: COLOURS.active,
 					},
 					options: {
 						title: {

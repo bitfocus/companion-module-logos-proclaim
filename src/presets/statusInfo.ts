@@ -60,8 +60,7 @@ export function createStatusInfoPresets(context: PresetsBuilderContext): void {
 				feedbackId: 'stage_direction',
 				options: {},
 				style: {
-					bgcolor: 0x990000,
-					color: 0xffffff,
+					bgcolor: context.self.config.basicPresets ? COLOURS.black : COLOURS.stageDirection,
 				},
 			},
 		],

@@ -11,7 +11,7 @@ export function createSlidePresets(context: PresetsBuilderContext): void {
 		style: {
 			...DEFAULT_PRESET_STYLE,
 			text: basicPresets ? 'Prev Slide' : '',
-			bgcolor: basicPresets ? 0x000000 : COLOURS.prevNext.slide,
+			bgcolor: basicPresets ? COLOURS.black : COLOURS.prevNext.slide,
 			png64: basicPresets ? '' : leftArrow,
 		},
 		steps: [
@@ -34,7 +34,7 @@ export function createSlidePresets(context: PresetsBuilderContext): void {
 		style: {
 			...DEFAULT_PRESET_STYLE,
 			text: basicPresets ? 'Next Slide' : '',
-			bgcolor: basicPresets ? 0x000000 : COLOURS.prevNext.slide,
+			bgcolor: basicPresets ? COLOURS.black : COLOURS.prevNext.slide,
 			png64: basicPresets ? '' : rightArrow,
 		},
 		steps: [
@@ -57,7 +57,7 @@ export function createSlidePresets(context: PresetsBuilderContext): void {
 		style: {
 			...DEFAULT_PRESET_STYLE,
 			text: basicPresets ? 'Prev Item' : '',
-			bgcolor: basicPresets ? 0x000000 : COLOURS.prevNext.item,
+			bgcolor: basicPresets ? COLOURS.black : COLOURS.prevNext.item,
 			png64: basicPresets ? '' : doubleLeftArrow,
 		},
 		steps: [
@@ -80,7 +80,7 @@ export function createSlidePresets(context: PresetsBuilderContext): void {
 		style: {
 			...DEFAULT_PRESET_STYLE,
 			text: basicPresets ? 'Next Item' : '',
-			bgcolor: basicPresets ? 0x000000 : COLOURS.prevNext.item,
+			bgcolor: basicPresets ? COLOURS.black : COLOURS.prevNext.item,
 			png64: basicPresets ? '' : doubleRightArrow,
 		},
 		steps: [

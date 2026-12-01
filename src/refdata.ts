@@ -204,6 +204,8 @@ export const COLOURS = {
 	black: 0x000000,
 	white: 0xffffff,
 	statusInfo: 0x484848,
+	onAir: 0xff0000,
+	stageDirection: 0x990000,
 	transparent: combineRgb(0, 0, 0, 0),
 }
 
