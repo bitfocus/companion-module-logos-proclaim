@@ -11,7 +11,8 @@ import type {
 import type { FeedbacksSchema } from '../feedbacks.js'
 
 export function createItemPresets(context: PresetsBuilderContext): void {
-	context.definitions['go_to_item'] = createItemPreset(context)
+	context.definitions['go_to_item_by_id'] = createItemByIDPreset(context)
+	context.definitions['go_to_item_by_title'] = createItemByTitlePreset(context)
 
 	// Get all service items
 	const allItems = context.self.proclaimAPI.status.presentation?.serviceItems ?? []
@@ -29,16 +30,16 @@ export function createItemPresets(context: PresetsBuilderContext): void {
 	// Build an array of tempate item groups, but only add each group if that service part actually contains items
 	const groups: CompanionPresetGroup<ModuleSchema>[] = []
 	if (preServiceItems.length > 0) {
-		groups.push(makePresetGroup('pre_service', 'Pre-Service', preServiceItems))
+		groups.push(makePresetGroup(context, 'pre_service', 'Pre-Service', preServiceItems))
 	}
 	if (warmupItems.length > 0) {
-		groups.push(makePresetGroup('warm_up', 'Warm-Up', warmupItems))
+		groups.push(makePresetGroup(context, 'warm_up', 'Warm-Up', warmupItems))
 	}
 	if (serviceItems.length > 0) {
-		groups.push(makePresetGroup('service', 'Service', serviceItems))
+		groups.push(makePresetGroup(context, 'service', 'Service', serviceItems))
 	}
 	if (postServiceItems.length > 0) {
-		groups.push(makePresetGroup('post_service', 'Post-Service', postServiceItems))
+		groups.push(makePresetGroup(context, 'post_service', 'Post-Service', postServiceItems))
 	}
 
 	// Finally, add a preset section for all these service items
@@ -51,8 +52,8 @@ export function createItemPresets(context: PresetsBuilderContext): void {
 	})
 }
 
-function createItemPreset(context: PresetsBuilderContext): CompanionSomePresetDefinition<ModuleSchema> {
-	const name = 'Go To Item'
+function createItemByIDPreset(context: PresetsBuilderContext): CompanionSomePresetDefinition<ModuleSchema> {
+	const name = 'Go To Item by ID'
 	const steps: CompanionButtonStepActions<ModuleSchema>[] = [
 		{
 			down: [
@@ -110,7 +111,7 @@ function createItemPreset(context: PresetsBuilderContext): CompanionSomePresetDe
 			steps: steps,
 			feedbacks: [
 				{
-					feedbackId: 'item',
+					feedbackId: 'item_by_id',
 					style: {
 						color: COLOURS.black,
 						bgcolor: COLOURS.active,
@@ -132,7 +133,7 @@ function createItemPreset(context: PresetsBuilderContext): CompanionSomePresetDe
 			elements: [makeBackgroundElement(COLOURS.goTo.item), makeActiveElement(), makeTextElement('$(local:name)')],
 			feedbacks: [
 				{
-					feedbackId: 'item',
+					feedbackId: 'item_by_id',
 					styleOverrides: [
 						{
 							elementId: 'active',
@@ -154,6 +155,100 @@ function createItemPreset(context: PresetsBuilderContext): CompanionSomePresetDe
 	}
 }
 
+function createItemByTitlePreset(context: PresetsBuilderContext): CompanionSomePresetDefinition<ModuleSchema> {
+	const name = 'Go To Item by Title'
+	const steps: CompanionButtonStepActions<ModuleSchema>[] = [
+		{
+			down: [
+				{
+					actionId: 'go_to_service_item_by_title',
+					options: {
+						title: {
+							isExpression: true,
+							value: '$(local:title)',
+						},
+						exact: true,
+						slide: {
+							isExpression: true,
+							value: '$(local:slide)',
+						},
+					},
+				},
+			],
+			up: [],
+		},
+	]
+	const localVariables: CompanionPresetLocalVariable<FeedbacksSchema>[] = [
+		{
+			variableType: 'simple',
+			variableName: 'title',
+			startupValue: '',
+		},
+		{
+			variableType: 'simple',
+			variableName: 'slide',
+			startupValue: '1',
+		},
+	]
+
+	if (context.self.config.basicPresets) {
+		return {
+			type: 'simple',
+			name: name,
+			style: {
+				...DEFAULT_PRESET_STYLE,
+				text: '$(local:title)',
+				size: '14',
+			},
+			steps: steps,
+			feedbacks: [
+				{
+					feedbackId: 'item_by_title',
+					style: {
+						color: COLOURS.black,
+						bgcolor: COLOURS.active,
+					},
+					options: {
+						title: {
+							isExpression: true,
+							value: '$(local:title)',
+						},
+						exact: true,
+					},
+				},
+			],
+			localVariables: localVariables,
+		}
+	} else {
+		return {
+			type: 'layered',
+			name: name,
+			elements: [makeBackgroundElement(COLOURS.goTo.item), makeActiveElement(), makeTextElement('$(local:title)')],
+			feedbacks: [
+				{
+					feedbackId: 'item_by_title',
+					styleOverrides: [
+						{
+							elementId: 'active',
+							elementProperty: 'enabled',
+							override: true,
+						},
+					],
+					options: {
+						title: {
+							isExpression: true,
+							value: '$(local:title)',
+						},
+						exact: true,
+					},
+				},
+			],
+			steps: steps,
+			localVariables: localVariables,
+		}
+	}
+}
+
 /**
  * Build a group of presets from an array of service items
  * @param id - ID for the group
@@ -161,21 +256,45 @@ function createItemPreset(context: PresetsBuilderContext): CompanionSomePresetDe
  * @param items - Array of ServiceItems
  * @returns Preset group
  */
-function makePresetGroup(id: string, name: string, items: ServiceItem[]): CompanionPresetGroup<ModuleSchema> {
-	return {
-		id: id,
-		name: name,
-		type: 'template',
-		presetId: 'go_to_item',
+function makePresetGroup(
+	context: PresetsBuilderContext,
+	id: string,
+	name: string,
+	items: ServiceItem[],
+): CompanionPresetGroup<ModuleSchema> {
+	if (context.self.config.findByName) {
+		return {
+			id: id,
+			name: name,
+			type: 'template',
+			presetId: 'go_to_item_by_title',
 
-		templateVariableName: 'id',
-		templateValues: items
-			.filter((item) => Object.keys(DisplayableServiceItemKind).includes(item.kind))
-			.map((item) => {
-				return { value: item.id, name: item.title }
-			}),
-		commonVariableValues: {
-			slide: 1,
-		},
+			templateVariableName: 'title',
+			templateValues: items
+				.filter((item) => Object.keys(DisplayableServiceItemKind).includes(item.kind))
+				.map((item) => {
+					return { value: item.title, name: item.title }
+				}),
+			commonVariableValues: {
+				slide: 1,
+			},
+		}
+	} else {
+		return {
+			id: id,
+			name: name,
+			type: 'template',
+			presetId: 'go_to_item_by_id',
+
+			templateVariableName: 'id',
+			templateValues: items
+				.filter((item) => Object.keys(DisplayableServiceItemKind).includes(item.kind))
+				.map((item) => {
+					return { value: item.id, name: item.title }
+				}),
+			commonVariableValues: {
+				slide: 1,
+			},
+		}
 	}
 }

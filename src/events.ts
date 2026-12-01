@@ -42,8 +42,8 @@ export function AddEventListeners(self: ModuleInstance): void {
 
 	mapEventToVariable(self, 'itemCount', 'item_count')
 	mapEventToVariable(self, 'itemIndex', 'item_index', (index) => index + 1)
-	mapEventToVariable(self, 'itemTitle', 'item_title')
-	mapEventToVariable(self, 'itemId', 'item_id', undefined, 'item')
+	mapEventToVariable(self, 'itemTitle', 'item_title', undefined, 'item_by_title')
+	mapEventToVariable(self, 'itemId', 'item_id', undefined, 'item_by_id')
 	mapEventToVariable(self, 'itemKind', 'item_kind', undefined, 'item_kind')
 	mapEventToVariable(self, 'songCount', 'song_count', undefined, 'has_song')
 	mapEventToVariable(self, 'songIndex', 'song_index', (index) => index + 1, 'song')
@@ -51,8 +51,8 @@ export function AddEventListeners(self: ModuleInstance): void {
 	mapEventToVariable(self, 'slideIndex', 'slide_index', (index) => index + 1)
 	mapEventToVariable(self, 'quickScreenKind', 'quick_screen_kind', undefined, 'quick_screen')
 	mapEventToVariable(self, 'servicePart', 'service_part', undefined, 'service_part')
-	mapEventToVariable(self, 'groupingTitle', 'grouping_title', undefined, 'grouping')
-	mapEventToVariable(self, 'groupingId', 'grouping_id', undefined, 'grouping')
+	mapEventToVariable(self, 'groupingTitle', 'grouping_title', undefined, 'grouping_by_title')
+	mapEventToVariable(self, 'groupingId', 'grouping_id', undefined, 'grouping_by_id')
 	mapEventToVariable(self, 'quickScreenKind', 'quick_screen_kind')
 	mapEventToVariable(self, 'stageDirection', 'stage_direction', undefined, 'stage_direction')
 	mapEventToVariable(

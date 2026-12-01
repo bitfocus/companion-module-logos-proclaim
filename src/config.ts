@@ -3,6 +3,7 @@ import { Regex, type SomeCompanionConfigField } from '@companion-module/base'
 export type ModuleConfig = {
 	ip: string
 	password?: string // Only when upgrading from a version that had the key in config - will be moved to secrets
+	findByName: boolean
 	basicPresets: boolean
 }
 
@@ -45,7 +46,24 @@ export function GetConfigFields(): SomeCompanionConfigField[] {
 		},
 		{
 			type: 'static-text',
-			id: 'presetsLabel',
+			id: 'findByNameLabel',
+			label: '"Service Item" and "Service Item Group" presets',
+			value:
+				'There are two ways that the "Service Item" and "Service Item Group" preset buttons can work.\n\n' +
+				'By default, they will find the exact item or group that you select. The button will always take you to exactly where you selected, but with the disadvantage that you will need to recreate the button next week, when you are using a different service in Proclaim, and your item has a different unique ID.\n\n' +
+				'Alternatively, enable the option below and it will find the item or group by name. This could be useful if you want a button that always takes you to the "Sermon" item or group, for example, every week. The disadvantage of this is that, if your service has more than one item or group with the same name, the button will always just jump to the first of these.',
+			width: 12,
+		},
+		{
+			type: 'checkbox',
+			id: 'findByName',
+			label: 'Find items and groups by name',
+			default: false,
+			width: 12,
+		},
+		{
+			type: 'static-text',
+			id: 'presetStyleLabel',
 			label: 'Preset Style',
 			value:
 				'Version 2.x of this module introduces more colourful presets. Select below to revert to the old, white-on-black style from version 1.x',
