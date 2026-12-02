@@ -1,7 +1,7 @@
+import type { CompanionButtonStyleProps } from '@companion-module/base'
 import { ServiceItemKind } from '@hussra/logos-proclaim'
 import { COLOURS, DEFAULT_PRESET_STYLE } from '../refdata.js'
 import type { PresetsBuilderContext } from './index.js'
-import type { CompanionButtonStyleProps } from '@companion-module/base'
 
 export function createStatusInfoPresets(context: PresetsBuilderContext): void {
 	const style: Omit<CompanionButtonStyleProps, 'text'> = {

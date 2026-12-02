@@ -5,8 +5,8 @@ import type {
 } from '@companion-module/base'
 import type { ModuleSchema } from '../main.js'
 import { COLOURS, DEFAULT_PRESET_STYLE } from '../refdata.js'
-import { makeActiveElement, makeBackgroundElement, makeTextElement, type PresetsBuilderContext } from './index.js'
 import type { FeedbacksSchema } from '../feedbacks.js'
+import { makeActiveElement, makeBackgroundElement, makeTextElement, type PresetsBuilderContext } from './index.js'
 
 export function createGroupPresets(context: PresetsBuilderContext): void {
 	// Create context definition

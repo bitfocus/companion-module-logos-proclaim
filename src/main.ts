@@ -1,11 +1,11 @@
 import { InstanceBase, InstanceStatus, type SomeCompanionConfigField } from '@companion-module/base'
+import { ProclaimAPI } from '@hussra/logos-proclaim'
 import { GetConfigFields, type ModuleConfig, type ModuleSecrets } from './config.js'
 import { UpgradeScripts } from './upgrades.js'
 import { UpdateActions, type ActionsSchema } from './actions.js'
 import { UpdateFeedbacks, type FeedbacksSchema } from './feedbacks.js'
 import { InitializeVariables, UpdateVariableDefinitions, type VariablesSchema } from './variables.js'
 import { UpdatePresets } from './presets/index.js'
-import { ProclaimAPI } from '@hussra/logos-proclaim'
 import { AddEventListeners } from './events.js'
 
 export type ModuleSchema = {

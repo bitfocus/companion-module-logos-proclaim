@@ -1,8 +1,8 @@
 import { type CompanionSomePresetDefinition } from '@companion-module/base'
-import { COLOURS, DEFAULT_PRESET_STYLE } from '../refdata.js'
-import { makeActiveElement, makeBackgroundElement, makeTextElement, type PresetsBuilderContext } from './index.js'
-import type { ModuleSchema } from '../main.js'
 import type { ServicePart } from '@hussra/logos-proclaim'
+import { COLOURS, DEFAULT_PRESET_STYLE } from '../refdata.js'
+import type { ModuleSchema } from '../main.js'
+import { makeActiveElement, makeBackgroundElement, makeTextElement, type PresetsBuilderContext } from './index.js'
 
 export function createServicePartPresets(context: PresetsBuilderContext): void {
 	context.definitions['start_pre_service'] = createServicePartPreset(

@@ -5,9 +5,9 @@ import {
 	ServiceItemKind,
 	ServicePart,
 } from '@hussra/logos-proclaim'
+import { COLOURS } from './refdata.js'
 import type ModuleInstance from './main.js'
 import { truncate } from './util.js'
-import { COLOURS } from './refdata.js'
 
 export type FeedbacksSchema = {
 	on_air: {
