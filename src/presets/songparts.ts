@@ -1,9 +1,8 @@
-import { COLOURS, DEFAULT_PRESET_STYLE, type SongPart } from '../refdata.js'
-import type { PresetsBuilderContext } from './index.js'
-import { SONG_PARTS, VERSE_COUNT } from '../refdata.js'
-import { ServiceItemKind } from '@hussra/logos-proclaim'
 import type { CompanionSomePresetDefinition } from '@companion-module/base'
+import { ServiceItemKind } from '@hussra/logos-proclaim'
+import { COLOURS, DEFAULT_PRESET_STYLE, SONG_PARTS, VERSE_COUNT, type SongPart } from '../refdata.js'
 import type { ModuleSchema } from '../main.js'
+import type { PresetsBuilderContext } from './index.js'
 
 export function createSongPartPresets(context: PresetsBuilderContext): void {
 	for (const part of SONG_PARTS) {

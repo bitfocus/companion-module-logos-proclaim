@@ -3,10 +3,10 @@ import type {
 	CompanionPresetLocalVariable,
 	CompanionSomePresetDefinition,
 } from '@companion-module/base'
-import type { ModuleSchema } from '../main.js'
 import { COLOURS, DEFAULT_PRESET_STYLE, SONG_COUNT } from '../refdata.js'
-import { makeActiveElement, makeBackgroundElement, type PresetsBuilderContext } from './index.js'
+import type { ModuleSchema } from '../main.js'
 import type { FeedbacksSchema } from '../feedbacks.js'
+import { makeActiveElement, makeBackgroundElement, type PresetsBuilderContext } from './index.js'
 
 export function createSongPresets(context: PresetsBuilderContext): void {
 	context.definitions['go_to_song'] = createSongPreset(context)

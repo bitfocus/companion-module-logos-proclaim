@@ -1,12 +1,11 @@
-import { MediaState, ServiceItemKind } from '@hussra/logos-proclaim'
-import { COLOURS, DEFAULT_PRESET_STYLE } from '../refdata.js'
-import { makeActiveElement, makeBackgroundElement, makeImageElement, type PresetsBuilderContext } from './index.js'
 import type {
 	CompanionButtonStepActions,
 	CompanionSomePresetDefinition,
 	SomePresetActionEntry,
 } from '@companion-module/base'
+import { MediaState, ServiceItemKind } from '@hussra/logos-proclaim'
 import type { ModuleSchema } from '../main.js'
+import { COLOURS, DEFAULT_PRESET_STYLE } from '../refdata.js'
 import {
 	nextAudio,
 	prevAudio,
@@ -16,6 +15,7 @@ import {
 	videoRestart,
 	videoRewind,
 } from '../resources.js'
+import { makeActiveElement, makeBackgroundElement, makeImageElement, type PresetsBuilderContext } from './index.js'
 
 export function createMediaPresets(context: PresetsBuilderContext): void {
 	context.definitions['previous_audio_item'] = makeAudioPreset(

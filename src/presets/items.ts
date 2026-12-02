@@ -1,14 +1,14 @@
-import { DisplayableServiceItemKind, type ServiceItem } from '@hussra/logos-proclaim'
-import { COLOURS, DEFAULT_PRESET_STYLE } from '../refdata.js'
-import { makeActiveElement, makeBackgroundElement, makeTextElement, type PresetsBuilderContext } from './index.js'
-import type { ModuleSchema } from '../main.js'
 import type {
 	CompanionButtonStepActions,
 	CompanionPresetGroup,
 	CompanionPresetLocalVariable,
 	CompanionSomePresetDefinition,
 } from '@companion-module/base'
+import { DisplayableServiceItemKind, type ServiceItem } from '@hussra/logos-proclaim'
+import { COLOURS, DEFAULT_PRESET_STYLE } from '../refdata.js'
+import type { ModuleSchema } from '../main.js'
 import type { FeedbacksSchema } from '../feedbacks.js'
+import { makeActiveElement, makeBackgroundElement, makeTextElement, type PresetsBuilderContext } from './index.js'
 
 export function createItemPresets(context: PresetsBuilderContext): void {
 	context.definitions['go_to_item_by_id'] = createItemByIDPreset(context)

@@ -1,8 +1,8 @@
 import type { CompanionSomePresetDefinition, SomePresetActionEntry } from '@companion-module/base'
-import type { ModuleSchema } from '../main.js'
-import { COLOURS, DEFAULT_PRESET_STYLE } from '../refdata.js'
-import { makeActiveElement, makeBackgroundElement, makeTextElement, type PresetsBuilderContext } from './index.js'
 import { QuickScreenKind } from '@hussra/logos-proclaim'
+import { COLOURS, DEFAULT_PRESET_STYLE } from '../refdata.js'
+import type { ModuleSchema } from '../main.js'
+import { makeActiveElement, makeBackgroundElement, makeTextElement, type PresetsBuilderContext } from './index.js'
 
 export function createQuickScreenPresets(context: PresetsBuilderContext): void {
 	context.definitions['show_blank_quick_screen'] = makeQuickScreenPreset(
