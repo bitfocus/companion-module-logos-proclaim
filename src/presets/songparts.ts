@@ -74,11 +74,25 @@ function makeSongPartPreset(
 		],
 		feedbacks: [
 			{
-				feedbackId: 'item_kind',
+				feedbackId: 'internal:logicOperator',
 				options: {
-					kind: ServiceItemKind[ServiceItemKind.SongLyrics],
+					operation: 'and',
 				},
-				isInverted: true,
+				children: {
+					default: [
+						{
+							feedbackId: 'item_kind',
+							options: {
+								kind: ServiceItemKind[ServiceItemKind.SongLyrics],
+							},
+							isInverted: true,
+						},
+						{
+							feedbackId: 'on_air',
+							options: {},
+						},
+					],
+				},
 				style: {
 					color: COLOURS.inactive,
 					bgcolor: COLOURS.black,
