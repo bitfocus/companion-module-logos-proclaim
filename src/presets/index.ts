@@ -4,6 +4,7 @@ import type {
 	ButtonGraphicsBoxElement,
 	ButtonGraphicsTextElement,
 	ButtonGraphicsImageElement,
+	CompanionGraphicsElementValue,
 } from '@companion-module/base'
 import type { ModuleSchema } from '../main.js'
 import type ModuleInstance from '../main.js'
@@ -53,7 +54,7 @@ export const UpdatePresets = function (self: ModuleInstance): void {
 	self.setPresetDefinitions(context.sections, context.definitions)
 }
 
-export function makeBackgroundElement(color: number): ButtonGraphicsBoxElement {
+export function makeBackgroundElement(color: CompanionGraphicsElementValue<number>): ButtonGraphicsBoxElement {
 	return {
 		type: 'box',
 		id: 'background',
