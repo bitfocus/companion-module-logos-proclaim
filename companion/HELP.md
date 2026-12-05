@@ -67,11 +67,13 @@ Preset buttons, including feedbacks where applicable, are available for:
 
 #### Service Items
 
-- Presets will be available for each item in the on-air presentation, grouped into Pre-Service, Warm-Up, Service and Post-Service
+- Presets will be available for each item in the on-air presentation, grouped into Pre-Service, Warm-Up, Service
+  and Post-Service (see notes on "Finding service items and groups")
 
 #### Service Item Groups
 
 - If you have grouped service items together, presets will be available for each group in the on-air presentation
+  (see notes on "Finding service items and groups")
 
 #### Songs
 
