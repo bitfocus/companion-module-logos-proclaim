@@ -5,7 +5,7 @@ import {
 	ServiceItemKind,
 	ServicePart,
 } from '@hussra/logos-proclaim'
-import { COLOURS } from './refdata.js'
+import { COLOURS, SONG_PARTS } from './refdata.js'
 import type ModuleInstance from './main.js'
 import { truncate } from './util.js'
 
@@ -120,6 +120,22 @@ export type FeedbacksSchema = {
 		options: {
 			id: string
 			maxLength: number
+		}
+	}
+
+	song_part_title: {
+		type: 'value'
+		options: {
+			song_part: number
+			num: number
+		}
+	}
+
+	song_part_colour: {
+		type: 'value'
+		options: {
+			song_part: number
+			num: number
 		}
 	}
 }
@@ -607,6 +623,75 @@ export function UpdateFeedbacks(self: ModuleInstance): void {
 						'Unable to find item',
 					feedback.options.maxLength,
 				)
+			},
+		},
+
+		song_part_title: {
+			type: 'value',
+			name: 'Song Part Name',
+			description: 'Returns the name of a specific song part, intended for use in presets',
+			options: [
+				{
+					id: 'song_part',
+					type: 'number',
+					label: 'Song Part',
+					default: 0,
+					min: 0,
+					max: SONG_PARTS.length - 1,
+				},
+				{
+					id: 'num',
+					type: 'number',
+					label: 'Number',
+					default: 1,
+					min: 1,
+					max: 10,
+				},
+			],
+			callback: (feedback) => {
+				const part = SONG_PARTS.find((part) => part.id === feedback.options.song_part)
+				if (part?.label === 'Verse') {
+					return (part?.label ?? 'Unknown') + '\n' + feedback.options.num
+				} else {
+					if (feedback.options.num === 1) {
+						return part?.displayLabel ?? part?.label ?? 'Unknown'
+					} else {
+						return (part?.label ?? 'Unknown') + '\n' + feedback.options.num
+					}
+				}
+			},
+		},
+
+		song_part_colour: {
+			type: 'value',
+			name: 'Song Part Colour',
+			description: 'Returns the colour of a specific song part, intended for use in presets',
+			options: [
+				{
+					id: 'song_part',
+					type: 'number',
+					label: 'Song Part',
+					default: 0,
+					min: 0,
+					max: SONG_PARTS.length - 1,
+				},
+				{
+					id: 'num',
+					type: 'number',
+					label: 'Number',
+					default: 1,
+					min: 1,
+					max: 10,
+				},
+			],
+			callback: (feedback) => {
+				const part = SONG_PARTS.find((part) => part.id === feedback.options.song_part)
+				const colours = part?.colours
+				if (!colours) {
+					return COLOURS.black
+				} else {
+					return colours[(feedback.options.num - 1) % colours.length]
+				}
 			},
 		},
 	})
