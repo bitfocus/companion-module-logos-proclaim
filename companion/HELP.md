@@ -49,11 +49,15 @@ Preset buttons, including feedbacks where applicable, are available for:
 
 #### On air status
 
+![On Air presets](images/Presets1.png)
+
 - Toggle On Air
 - Go On Air
 - Go Off Air
 
-#### Service sections
+#### Service parts
+
+![Service Part presets](images/Presets2.png)
 
 - Start Pre Service
 - Start Warm Up
@@ -62,29 +66,44 @@ Preset buttons, including feedbacks where applicable, are available for:
 
 #### Navigation
 
+![Navigation presets](images/Presets3.png)
+
 - Next/Previous Slide
 - Next/Previous Service Item
 
 #### Service Items
+
+![Service Item presets](images/Presets4.png)<br />
+_The items displayed will refrect the on-air presentation_
 
 - Presets will be available for each item in the on-air presentation, grouped into Pre-Service, Warm-Up, Service
   and Post-Service (see notes on "Finding service items and groups")
 
 #### Service Item Groups
 
+![Service Item Group presets](images/Presets5.png)<br />
+_The groups displayed will refrect the on-air presentation_
+
 - If you have grouped service items together, presets will be available for each group in the on-air presentation
   (see notes on "Finding service items and groups")
 
 #### Songs
 
-- Songs 1-10 within the current service
+![Song presets](images/Presets6.png)<br />
+_Song titles will be shown while on air_
 
-#### Song sections
+- Songs 1-10 within the current service.
+
+#### Song Parts
+
+![Song Part presets](images/Presets7.png)
 
 - Go To Song Part - for verses 1-6 and pre-chorus, chorus, bridge, interlude, tag and ending<br />
   _These presets can easily be customised as well for additional verses, choruses etc._
 
 #### Media
+
+![Media presets](images/Presets8.png)
 
 - Next/Previous Audio Item
 - Video Toggle Play/Pause
@@ -95,6 +114,8 @@ Preset buttons, including feedbacks where applicable, are available for:
 - Video Rewind
 
 #### Quick Screens
+
+![Quick Screen presets](images/Presets9.png)
 
 - Toggle "Blank" Quick Screen
 - Toggle "Logo" Quick Screen
@@ -110,6 +131,8 @@ Preset buttons, including feedbacks where applicable, are available for:
 
 #### Status Information
 
+![Status Information presets](images/Presets10.png)
+
 Read-only buttons giving key information about the presentation status:
 
 - Presentation Date
@@ -121,6 +144,8 @@ Read-only buttons giving key information about the presentation status:
 - Slide n of m
 
 #### Connection
+
+![Connection presets](images/Presets11.png)
 
 - Reconnect to Proclaim
 
