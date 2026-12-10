@@ -7,7 +7,7 @@ import { makeActiveElement, makeBackgroundElement, makeTextElement, type Presets
 export function createQuickScreenPresets(context: PresetsBuilderContext): void {
 	context.definitions['show_blank_quick_screen'] = makeQuickScreenPreset(
 		context,
-		'Show Blank Quick Screen',
+		'Toggle Blank Quick Screen',
 		'Blank',
 		{
 			actionId: 'toggle_blank_quick_screen',
@@ -18,7 +18,7 @@ export function createQuickScreenPresets(context: PresetsBuilderContext): void {
 
 	context.definitions['show_logo_quick_screen'] = makeQuickScreenPreset(
 		context,
-		'Show Logo Quick Screen',
+		'Toggle Logo Quick Screen',
 		'Logo',
 		{
 			actionId: 'toggle_logo_quick_screen',
@@ -29,7 +29,7 @@ export function createQuickScreenPresets(context: PresetsBuilderContext): void {
 
 	context.definitions['show_no_text_quick_screen'] = makeQuickScreenPreset(
 		context,
-		'Show No Text Quick Screen',
+		'Toggle No Text Quick Screen',
 		'No Text',
 		{
 			actionId: 'toggle_no_text_quick_screen',
@@ -40,7 +40,7 @@ export function createQuickScreenPresets(context: PresetsBuilderContext): void {
 
 	context.definitions['show_custom_1_quick_screen'] = makeQuickScreenPreset(
 		context,
-		'Show Custom Quick Screen 1',
+		'Toggle Custom Quick Screen 1',
 		'Custom 1',
 		{
 			actionId: 'toggle_custom_quick_screen',
@@ -53,7 +53,7 @@ export function createQuickScreenPresets(context: PresetsBuilderContext): void {
 
 	context.definitions['show_custom_2_quick_screen'] = makeQuickScreenPreset(
 		context,
-		'Show Custom Quick Screen 2',
+		'Toggle Custom Quick Screen 2',
 		'Custom 2',
 		{
 			actionId: 'toggle_custom_quick_screen',

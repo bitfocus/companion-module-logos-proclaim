@@ -28,13 +28,13 @@ export function createGroupPresets(context: PresetsBuilderContext): void {
 					? [
 							{
 								id: 'groupings',
-								name: 'Groupings',
+								name: 'Groups',
 								type: 'template',
 								presetId: 'go_to_group_by_title',
 
 								templateVariableName: 'title',
 								templateValues: allGroups.map((item) => {
-									return { value: item.title, name: item.title }
+									return { value: item.title, name: `Go To Group '${item.title}'` }
 								}),
 							},
 						]
