@@ -4,7 +4,7 @@ import type { PresetsBuilderContext } from './index.js'
 export function createOnAirPresets(context: PresetsBuilderContext): void {
 	context.definitions['on_air'] = {
 		type: 'simple',
-		name: 'On Air',
+		name: 'Toggle On Air',
 		style: {
 			...DEFAULT_PRESET_STYLE,
 			text: 'On Air',

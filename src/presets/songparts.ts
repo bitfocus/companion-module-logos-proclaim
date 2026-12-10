@@ -27,7 +27,7 @@ export function createSongPartPresets(context: PresetsBuilderContext): void {
 					...new Array(VERSE_COUNT).fill(0).map((_v, index) => {
 						return {
 							value: `${index + 1}`,
-							name: `${index + 1}`,
+							name: `Go To Verse ${index + 1}`,
 						}
 					}),
 				],
@@ -46,7 +46,7 @@ export function createSongPartPresets(context: PresetsBuilderContext): void {
 					...new Array(SONG_PARTS.length - 1).fill(0).map((_v, index) => {
 						return {
 							value: `${index + 1}`,
-							name: `${index + 1}`,
+							name: `Go To ${SONG_PARTS[index + 1].label} 1`,
 						}
 					}),
 				],

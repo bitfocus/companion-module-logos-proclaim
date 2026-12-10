@@ -273,7 +273,7 @@ function makePresetGroup(
 			templateValues: items
 				.filter((item) => Object.keys(DisplayableServiceItemKind).includes(item.kind))
 				.map((item) => {
-					return { value: item.title, name: item.title }
+					return { value: item.title, name: `Go To Item '${item.title}'` }
 				}),
 			commonVariableValues: {
 				slide: 1,
@@ -290,7 +290,7 @@ function makePresetGroup(
 			templateValues: items
 				.filter((item) => Object.keys(DisplayableServiceItemKind).includes(item.kind))
 				.map((item) => {
-					return { value: item.id, name: item.title }
+					return { value: item.id, name: `Go To Item '${item.title}'` }
 				}),
 			commonVariableValues: {
 				slide: 1,

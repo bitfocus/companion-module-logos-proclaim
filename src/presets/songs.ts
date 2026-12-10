@@ -25,7 +25,7 @@ export function createSongPresets(context: PresetsBuilderContext): void {
 					...new Array(SONG_COUNT).fill(0).map((_v, index) => {
 						return {
 							value: `${index + 1}`,
-							name: `${index + 1}`,
+							name: `Go To Song ${index + 1}`,
 						}
 					}),
 				],

@@ -68,7 +68,7 @@ export function createStatusInfoPresets(context: PresetsBuilderContext): void {
 
 	context.definitions['item_info'] = {
 		type: 'simple',
-		name: 'Item n of m',
+		name: 'Item number within service',
 		style: {
 			...style,
 			text: 'Item $(logos-proclaim:item_index) of $(logos-proclaim:item_count)',
@@ -79,7 +79,7 @@ export function createStatusInfoPresets(context: PresetsBuilderContext): void {
 
 	context.definitions['song_info'] = {
 		type: 'simple',
-		name: 'Song n of m',
+		name: 'Song number within service',
 		style: {
 			...style,
 			text: 'Song $(logos-proclaim:song_index) of $(logos-proclaim:song_count)',
@@ -109,7 +109,7 @@ export function createStatusInfoPresets(context: PresetsBuilderContext): void {
 
 	context.definitions['slide_info'] = {
 		type: 'simple',
-		name: 'Slide n of m',
+		name: 'Slide number within item',
 		style: {
 			...style,
 			text: 'Slide $(logos-proclaim:slide_index) of $(logos-proclaim:slide_count)',
