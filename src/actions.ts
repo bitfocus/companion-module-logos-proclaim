@@ -115,7 +115,7 @@ export const UpdateActions = function (self: ModuleInstance): void {
 		},
 
 		go_to_service_item: {
-			name: 'Go To Service Item',
+			name: 'Go To Service Item by Index',
 			options: [
 				{
 					id: 'num',
