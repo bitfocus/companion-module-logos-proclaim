@@ -162,7 +162,7 @@ export function UpdateFeedbacks(self: ModuleInstance): void {
 		},
 
 		quick_screen: {
-			name: 'Quick Screen Active',
+			name: 'Quick Screen is Active',
 			type: 'boolean',
 			description: 'Change style when a particular Quick Screen is active',
 			defaultStyle: {
@@ -187,7 +187,7 @@ export function UpdateFeedbacks(self: ModuleInstance): void {
 		},
 
 		service_part: {
-			name: 'Service Part Active',
+			name: 'Service Part is Active',
 			type: 'boolean',
 			description:
 				'Change style when an item within a particular service part (pre-service, warm-up, service, post-service) is active',
@@ -259,7 +259,7 @@ export function UpdateFeedbacks(self: ModuleInstance): void {
 		},
 
 		item_kind: {
-			name: 'Type Active',
+			name: 'Item Type is Active',
 			type: 'boolean',
 			description: 'Change style when a particular kind of service item is active',
 			defaultStyle: {
@@ -284,7 +284,7 @@ export function UpdateFeedbacks(self: ModuleInstance): void {
 		},
 
 		grouping_by_id: {
-			name: 'Group Active by ID',
+			name: 'Group is Active by ID',
 			type: 'boolean',
 			description: 'Change style when an item within a particular item group is active, searching by group ID',
 			defaultStyle: {
@@ -318,7 +318,7 @@ export function UpdateFeedbacks(self: ModuleInstance): void {
 		},
 
 		grouping_by_title: {
-			name: 'Group Active by Title',
+			name: 'Group is Active by Title',
 			type: 'boolean',
 			description: 'Change style when an item within a particular item group is active, searching by group title',
 			defaultStyle: {
@@ -384,7 +384,7 @@ export function UpdateFeedbacks(self: ModuleInstance): void {
 
 		item_by_id: {
 			type: 'boolean',
-			name: 'Item Active by ID',
+			name: 'Item is Active by ID',
 			description: 'Change style when a specific service item is active, searching by item ID',
 			defaultStyle: {
 				bgcolor: COLOURS.active,
@@ -417,7 +417,7 @@ export function UpdateFeedbacks(self: ModuleInstance): void {
 
 		item_by_title: {
 			type: 'boolean',
-			name: 'Item Active by Title',
+			name: 'Item is Active by Title',
 			description: 'Change style when a specific service item is active, searching by item title',
 			defaultStyle: {
 				bgcolor: COLOURS.active,
@@ -456,7 +456,7 @@ export function UpdateFeedbacks(self: ModuleInstance): void {
 
 		song: {
 			type: 'boolean',
-			name: 'Song Active',
+			name: 'Song is Active',
 			description: 'Change style when a specific song number is active',
 			defaultStyle: {
 				bgcolor: COLOURS.active,
@@ -505,7 +505,7 @@ export function UpdateFeedbacks(self: ModuleInstance): void {
 
 		stage_direction: {
 			type: 'boolean',
-			name: 'Stage Direction Active',
+			name: 'Stage Direction is Active',
 			description: 'Change style when there is a current stage direction',
 			defaultStyle: {
 				color: COLOURS.white,
@@ -519,8 +519,8 @@ export function UpdateFeedbacks(self: ModuleInstance): void {
 
 		song_title: {
 			type: 'value',
-			name: 'Song Name',
-			description: 'Returns the name of the specified song number',
+			name: 'Song Title',
+			description: 'Returns the title of the specified song number, intended for use in presets',
 			options: [
 				{
 					id: 'num',
@@ -554,8 +554,8 @@ export function UpdateFeedbacks(self: ModuleInstance): void {
 
 		grouping_title: {
 			type: 'value',
-			name: 'Group Name',
-			description: 'Returns the name of a specific item group',
+			name: 'Group Title',
+			description: 'Returns the title of a specific item group, intended for use in presets',
 			options: [
 				{
 					id: 'lbl',
@@ -591,8 +591,8 @@ export function UpdateFeedbacks(self: ModuleInstance): void {
 
 		item_title: {
 			type: 'value',
-			name: 'Item Name',
-			description: 'Returns the name of a specific service item',
+			name: 'Item Title',
+			description: 'Returns the title of a specific service item, intended for use in presets',
 			options: [
 				{
 					id: 'lbl',
@@ -628,8 +628,8 @@ export function UpdateFeedbacks(self: ModuleInstance): void {
 
 		song_part_title: {
 			type: 'value',
-			name: 'Song Part Name',
-			description: 'Returns the name of a specific song part, intended for use in presets',
+			name: 'Song Part Title',
+			description: 'Returns the title of a specific song part, intended for use in presets',
 			options: [
 				{
 					id: 'song_part',
