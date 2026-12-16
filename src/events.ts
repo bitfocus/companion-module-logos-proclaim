@@ -53,7 +53,6 @@ export function AddEventListeners(self: ModuleInstance): void {
 	mapEventToVariable(self, 'servicePart', 'service_part', undefined, 'service_part')
 	mapEventToVariable(self, 'groupingTitle', 'grouping_title', undefined, 'grouping_by_title')
 	mapEventToVariable(self, 'groupingId', 'grouping_id', undefined, 'grouping_by_id')
-	mapEventToVariable(self, 'quickScreenKind', 'quick_screen_kind')
 	mapEventToVariable(self, 'stageDirection', 'stage_direction', undefined, 'stage_direction')
 	mapEventToVariable(
 		self,
