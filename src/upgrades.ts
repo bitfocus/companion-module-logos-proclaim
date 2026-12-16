@@ -28,4 +28,38 @@ export const UpgradeScripts: CompanionStaticUpgradeScript<ModuleConfig, ModuleSe
 			updatedFeedbacks: [],
 		}
 	},
+
+	function (
+		_context: CompanionUpgradeContext<ModuleConfig>,
+		props: CompanionStaticUpgradeProps<ModuleConfig, ModuleSecrets>,
+	): CompanionStaticUpgradeResult<ModuleConfig, ModuleSecrets> {
+		// Version 2.0.x
+		const result: CompanionStaticUpgradeResult<ModuleConfig, ModuleSecrets> = {
+			updatedConfig: null,
+			updatedSecrets: null,
+			updatedActions: [],
+			updatedFeedbacks: [],
+		}
+
+		for (const action of props.actions) {
+			if (action.actionId === 'go_to_song_part') {
+				// go_to_song_part option values have changed in 2.0.x and need to be updated
+				if (!action.options.song_part?.isExpression) {
+					if (action.options.song_part?.value == 3) {
+						// Pre-chorus
+						action.options.song_part.value = 1
+					} else if (action.options.song_part?.value == 1) {
+						// Chorus
+						action.options.song_part.value = 2
+					} else if (action.options.song_part?.value == 2) {
+						// Bridge
+						action.options.song_part.value = 3
+					}
+				}
+				result.updatedActions.push(action)
+			}
+		}
+
+		return result
+	},
 ]
