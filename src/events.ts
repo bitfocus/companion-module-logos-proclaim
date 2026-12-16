@@ -25,7 +25,7 @@ export function AddEventListeners(self: ModuleInstance): void {
 		},
 	)
 
-	mapEventToVariable(self, 'onAir', 'on_air', undefined, 'on_air')
+	mapEventToVariable(self, 'onAir', 'on_air', undefined, 'on_air', 'has_service_part', 'has_song')
 	mapEventToVariable(self, 'sessionId', 'session_id')
 
 	self.proclaimAPI.status.on('presentation', ({ data }) => {
