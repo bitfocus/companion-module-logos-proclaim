@@ -20,8 +20,6 @@ export const UpgradeScripts: CompanionStaticUpgradeScript<ModuleConfig, ModuleSe
 			updatedConfig: {
 				ip: context.currentConfig.ip,
 				// Password will be removed - moving to secrets
-				findByName: false,
-				basicPresets: false,
 			},
 			updatedSecrets: {
 				password: context.currentConfig.password?.toString() || '',
