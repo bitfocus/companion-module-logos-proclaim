@@ -19,7 +19,7 @@ export function AddEventListeners(self: ModuleInstance): void {
 	})
 
 	self.proclaimAPI.status.on(
-		['configValid', 'connected', 'appCommandAPIAuthenticated', 'localWiFiAPIAuthenticated'],
+		['configValid', 'connected', 'appCommandAPIAuthenticated', 'localWiFiAPIAuthenticated', 'onAir'],
 		() => {
 			updateInstanceStatus(self)
 		},
