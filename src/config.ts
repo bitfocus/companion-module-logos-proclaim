@@ -2,9 +2,9 @@ import { Regex, type SomeCompanionConfigField } from '@companion-module/base'
 
 export type ModuleConfig = {
 	ip: string
-	password?: string // Only when upgrading from a version that had the key in config - will be moved to secrets
-	findByName: boolean
-	basicPresets: boolean
+	password?: string // Only when upgrading from 1.0.x or 1.1.x which had the key in config - will be moved to secrets
+	findByName?: boolean // Added in 2.0.x
+	basicPresets?: boolean // Added in 2.0.x
 }
 
 export type ModuleSecrets = {
