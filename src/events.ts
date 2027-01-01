@@ -25,6 +25,9 @@ export function AddEventListeners(self: ModuleInstance): void {
 		},
 	)
 
+	mapEventToVariable(self, 'localRemoteVersion', 'local_remote_version', ({ major, minor, build, revision }) =>
+		major || minor || build || revision ? `${major}.${minor}.${build}.${revision}` : '',
+	)
 	mapEventToVariable(self, 'onAir', 'on_air', undefined, 'on_air', 'has_service_part', 'has_song')
 	mapEventToVariable(self, 'sessionId', 'session_id')
 

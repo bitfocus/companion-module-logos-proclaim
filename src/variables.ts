@@ -2,6 +2,7 @@ import { type QuickScreenKind, type ServiceItemKind, type ServicePart } from '@h
 import type ModuleInstance from './main.js'
 
 export type VariablesSchema = {
+	local_remote_version: string
 	on_air: boolean
 	session_id: string
 	presentation_title: string
@@ -33,6 +34,7 @@ export type VariablesSchema = {
  */
 export const UpdateVariableDefinitions = function (self: ModuleInstance): void {
 	self.setVariableDefinitions({
+		local_remote_version: { name: 'Local Remote Version' },
 		on_air: { name: 'On Air' },
 		session_id: { name: 'Session ID' },
 		presentation_title: { name: 'Presentation Title' },
@@ -61,6 +63,7 @@ export const UpdateVariableDefinitions = function (self: ModuleInstance): void {
 
 export const InitializeVariables = function (self: ModuleInstance): void {
 	self.setVariableValues({
+		local_remote_version: '',
 		on_air: false,
 		session_id: '',
 		presentation_title: '',
